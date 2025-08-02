@@ -17,6 +17,6 @@ python install_crontab.py
 `````
 
 # make version
-+ manually maintain agent_source
++ maintain agent_source manually
 + execute make_version.sh to generate agent directory
 + upload agent directory to nginx server
