@@ -132,14 +132,14 @@ class Server(object):
             self.ServerActiveIP = "10.0.0.101"
             self.Repo = "http://10.0.0.101/agent/"
             self.UpdateFile = "http://10.0.0.101/agent/Linux/update.py"
-            self.CacheCenter = "http://10.0.0.101:2223/"
+            self.ConfigCenter = "http://10.0.0.101:22003/"
             return
         if re.compile("^12").match(Utils.GetIP()):
             self.ServerIP = "12.0.0.101"
             self.ServerActiveIP = "12.0.0.101"
             self.Repo = "http://12.0.0.101/agent/"
             self.UpdateFile = "http://12.0.0.101/agent/Linux/update.py"
-            self.CacheCenter = "http://12.0.0.101:2223/"
+            self.ConfigCenter = "http://12.0.0.101:22003/"
             return
 
     def updateFromRepo(self, id, installPath):
@@ -169,7 +169,7 @@ class Server(object):
                 print(filename + " write error;")
 
     def updateCache(self, installPath):
-        content = Utils.GetWebContent(self.CacheCenter)
+        content = Utils.GetWebContent(self.ConfigCenter)
         if content == "":
             return
         indexList = json.loads(content)
