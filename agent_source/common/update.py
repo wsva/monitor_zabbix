@@ -132,14 +132,14 @@ class Server(object):
             self.ServerActiveIP = "10.0.0.101"
             self.Repo = "http://10.0.0.101/agent/"
             self.UpdateFile = "http://10.0.0.101/agent/Linux/update.py"
-            self.ConfigCenter = "http://10.0.0.101:22003/"
+            self.ConfigCenter = "http://10.0.0.101:22003/config"
             return
         if re.compile("^12").match(Utils.GetIP()):
             self.ServerIP = "12.0.0.101"
             self.ServerActiveIP = "12.0.0.101"
             self.Repo = "http://12.0.0.101/agent/"
             self.UpdateFile = "http://12.0.0.101/agent/Linux/update.py"
-            self.ConfigCenter = "http://12.0.0.101:22003/"
+            self.ConfigCenter = "http://12.0.0.101:22003/config"
             return
 
     def updateFromRepo(self, id, installPath):
@@ -172,13 +172,8 @@ class Server(object):
         content = Utils.GetWebContent(self.ConfigCenter)
         if content == "":
             return
-        indexList = json.loads(content)
-        content = ""
-        for t in indexList:
-            content = Utils.GetWebContent(t["URL"])
-            if content == "":
-                continue
-            if Utils.WriteContentToFile(content, installPath + t["Filename"]):
+        for t in json.loads(content):
+            if Utils.WriteContentToFile(t["Content"], installPath + t["Filename"]):
                 self.UpdatedFiles.append(t["Filename"])
 
     def UpdateConfFile(self, installPath):
